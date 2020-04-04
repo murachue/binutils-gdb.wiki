@@ -60,3 +60,9 @@ somemicrocode.s:1: Error: invalid operands `lqv $v1[0],0(a0)'
 $ echo 'lqv $v1[0],0($a0)' > somemicrocode.s && ./gas/as-new -mips1 -mrsp -g -o somemicrocode.o somemicrocode.s
 $
 ```
+
+## Restrictions
+
+Currently only supports O32 ABI, so if your project is not O32 you cannot link the RSP-code object directly.
+
+Use objcopy etc. to pull RSP .text/.data binary and "incbin" it manually.
